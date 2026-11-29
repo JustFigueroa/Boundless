@@ -1,0 +1,35 @@
+{
+  "address": "Life Pacific University · Simonson Center\n1100 W Covina Blvd, San Dimas, CA 91773",
+  "serviceTimes": {"en":"Sundays · 8:30 AM & 10:00 AM English\n11:30 AM Español", "es":"Domingos · 8:30 AM y 10:00 AM en inglés\n11:30 AM en español"},
+  "links": {
+    "website":"https://boundless-church-web.vercel.app/",
+    "giving":"https://pushpay.com/g/boundlesschurch",
+    "maps":"https://www.google.com/maps/dir/?api=1&destination=Boundless%20Church%2C%201100%20W%20Covina%20Blvd%2C%20San%20Dimas%2C%20CA%2091773",
+    "groups":"https://boundless-church-490268.churchcenter.com/groups",
+    "live":"https://www.youtube.com/channel/UCo7ANk6sDfo8e1arP7iN0nw/live",
+    "channel":"https://www.youtube.com/channel/UCo7ANk6sDfo8e1arP7iN0nw",
+    "contact":"https://boundless-church-web.vercel.app/contact",
+    "connection":"https://boundless.ccbchurch.com/goto/forms/70/responses/new",
+    "kidsCheckIn":"",
+    "privacy":""
+  },
+  "announcements":[
+    {"title":{"en":"You belong here","es":"Aquí hay un lugar para ti"}, "body":{"en":"Visit us in San Dimas this Sunday. English and Spanish gatherings are available.","es":"Visítanos en San Dimas este domingo. Tenemos reuniones en inglés y en español."}}
+  ],
+  "events":[
+    {"id":"demo-sunday","title":{"en":"Sunday gathering · sample event","es":"Reunión dominical · evento de ejemplo"},"description":{"en":"Example event for trying the detail and calendar screens. Confirm the current schedule on the church website before attending.","es":"Evento de ejemplo para probar los detalles y el calendario. Confirma el horario actual en el sitio de la iglesia antes de asistir."},"location":"Life Pacific University, 1100 W Covina Blvd, San Dimas, CA 91773","startsAt":"2026-11-08T08:30:00-08:00","endsAt":"2026-11-08T09:45:00-08:00","registrationUrl":"https://boundless-church-web.vercel.app/plan-your-visit"}
+  ],
+  "sermons":[
+    {"title":{"en":"Patience","es":"Paciencia"},"speaker":"Pastor Lou Martinez","videoId":"h5iYjhzHBbM"},
+    {"title":{"en":"Peace","es":"Paz"},"speaker":"Pastor Lou Martinez","videoId":"8ZQ3Jl3PphY"},
+    {"title":{"en":"Joy","es":"Gozo"},"speaker":"Pastor Lou Martinez","videoId":"GRMt8IwkuP0"}
+  ],
+  "ministries":[
+    {"id":"groups","title":{"en":"Life Groups","es":"Grupos de vida"},"body":{"en":"Connect with a group during the week. Browse the current Church Center directory to find a group that fits your schedule and season of life.","es":"Conéctate con un grupo durante la semana. Consulta el directorio actual de Church Center para encontrar un grupo que se adapte a tu horario y etapa de vida."},"url":"https://boundless-church-490268.churchcenter.com/groups"},
+    {"id":"growth","title":{"en":"Growth Track","es":"Ruta de crecimiento"},"body":{"en":"Learn about Boundless Church, discover your gifts, and explore how you can serve.","es":"Conoce Boundless Church, descubre tus dones y explora cómo puedes servir."},"url":"https://boundless-church-web.vercel.app/growth-track"},
+    {"id":"baptism","title":{"en":"Baptism","es":"Bautismo"},"body":{"en":"Take a public step of faith. Find baptism information and next steps from the church team.","es":"Da un paso público de fe. Encuentra información sobre el bautismo y los próximos pasos con el equipo de la iglesia."},"url":"https://boundless-church-web.vercel.app/baptism"},
+    {"id":"serving","title":{"en":"Dream Team","es":"Equipo de servicio"},"body":{"en":"Use your gifts to make a difference. Explore serving opportunities inside and outside the church.","es":"Usa tus dones para hacer una diferencia. Explora oportunidades para servir dentro y fuera de la iglesia."},"url":"https://boundless-church-web.vercel.app/dream-team"},
+    {"id":"kids","title":{"en":"Boundless Kids","es":"Boundless Kids"},"body":{"en":"Kids can learn, worship, and build friendships. The website says check-in opens 15 minutes before service. Contact the Kids team for current check-in instructions.","es":"Los niños pueden aprender, adorar y hacer amistades. El sitio indica que el registro abre 15 minutos antes del servicio. Contacta al equipo de niños para recibir instrucciones actuales."},"url":"https://boundless-church-web.vercel.app/kids"}
+  ],
+  "policy":{"en":"Development privacy notice: this demo saves submitted forms only on this device. The Clear demo data action removes them. Connected mode sends prayer, visit, and deletion forms to the church Firebase project. Private prayers are readable only by users with the pastoral claim; shared requests can be reviewed by content staff. Giving opens Pushpay, whose privacy terms apply. Do not enter sensitive information in this development demo. The church must publish its approved privacy policy and retention period before release.","es":"Aviso de privacidad de desarrollo: esta demostración guarda los formularios solo en este dispositivo. La opción Borrar datos de demostración los elimina. El modo conectado envía los formularios de oración, visita y eliminación al proyecto Firebase de la iglesia. Solo usuarios con el permiso pastoral pueden leer oraciones privadas; el personal autorizado puede revisar las compartidas. Las donaciones abren Pushpay y se aplican sus términos de privacidad. No ingreses información sensible en esta demostración. La iglesia debe publicar su política aprobada y período de conservación antes del lanzamiento."}
+}

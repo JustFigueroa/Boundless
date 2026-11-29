@@ -1,0 +1,35 @@
+{
+    "name": "Boundless Connect",
+    "short_name": "Boundless",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F9F4EF",
+    "theme_color": "#0E6A87",
+    "description": "Connect with Boundless Church: events, messages, prayer and next steps.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

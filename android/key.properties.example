@@ -1,0 +1,6 @@
+# Copy to key.properties only on your local release build machine.
+# Replace every example with your own Android upload key values.
+storePassword=YOUR_LOCAL_KEYSTORE_PASSWORD
+keyPassword=YOUR_LOCAL_KEY_PASSWORD
+keyAlias=upload
+storeFile=/absolute/path/to/your/upload-keystore.jks

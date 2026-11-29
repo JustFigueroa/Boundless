@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function staff() { return signedIn() && request.auth.token.get('staff', false) == true; }
+    function pastoral() { return signedIn() && request.auth.token.get('pastoral', false) == true; }
+    function base() {
+      let d = request.resource.data;
+      return signedIn() && d.uid == request.auth.uid && d.consent == true
+        && d.language in ['en', 'es'] && d.createdAt == request.time;
+    }
+    function text(value, min, max) { return value is string && value.size() >= min && value.size() <= max; }
+    // Only timestamp may change when the original device retries a submission.
+    function retry() {
+      return signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['createdAt'])
+        && request.resource.data.createdAt == request.time;
+    }
+    match /content/app {
+      allow read: if true;
+      allow create, update, delete: if staff();
+    }
+    match /prayerRequests/{id} {
+      allow create: if base()
+        && request.resource.data.keys().hasOnly(['uid','consent','language','createdAt','text','name','isPrivate'])
+        && text(request.resource.data.text, 10, 2000)
+        && text(request.resource.data.name, 0, 80)
+        && request.resource.data.isPrivate is bool;
+      allow read: if pastoral() || (staff() && resource.data.isPrivate == false);
+      allow update: if pastoral() || retry();
+      allow delete: if pastoral();
+    }
+    match /visitRequests/{id} {
+      allow create: if base()
+        && request.resource.data.keys().hasOnly(['uid','consent','language','createdAt','name','contact','message'])
+        && text(request.resource.data.name, 2, 80)
+        && text(request.resource.data.contact, 5, 160)
+        && text(request.resource.data.message, 2, 2000);
+      allow read, delete: if staff();
+      allow update: if staff() || retry();
+    }
+    match /deletionRequests/{id} {
+      allow create: if base()
+        && request.resource.data.keys().hasOnly(['uid','consent','language','createdAt','contact'])
+        && text(request.resource.data.contact, 5, 160);
+      allow read, delete: if staff();
+      allow update: if staff() || retry();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

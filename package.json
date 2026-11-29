@@ -1,0 +1,9 @@
+{
+  "name":"boundless-connect-tooling","private":true,
+  "scripts": {
+    "test:rules":"firebase emulators:exec --project demo-boundless-connect --only firestore 'node --test test_rules/rules.test.cjs'",
+    "seed":"node tool/seed.cjs",
+    "claims":"node tool/claims.cjs"
+  },
+  "devDependencies": { "@firebase/rules-unit-testing":"^4.0.1", "firebase":"^11.10.0", "firebase-admin":"^13.4.0", "firebase-tools":"^14.10.1", "sharp":"^0.34.0" }
+}
