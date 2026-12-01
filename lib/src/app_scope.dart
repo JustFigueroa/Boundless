@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'services/repository.dart';
 import 'services/settings.dart';
 import 'services/actions.dart';
+import 'services/guidance_repository.dart';
 
 class AppScope extends InheritedWidget {
   const AppScope({
@@ -10,10 +11,12 @@ class AppScope extends InheritedWidget {
     required this.repository,
     required this.settings,
     required this.actions,
+    required this.guidanceRepository,
   });
   final ChurchRepository repository;
   final Settings settings;
   final ChurchActions actions;
+  final GuidanceRepository guidanceRepository;
   static AppScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
   String t(String en, String es) => settings.language == 'es' ? es : en;

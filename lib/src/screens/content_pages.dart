@@ -4,6 +4,7 @@ import '../app_scope.dart';
 import '../models/content.dart';
 import 'forms.dart';
 import 'widgets.dart';
+import 'guidance_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
@@ -116,12 +117,10 @@ class HomePage extends StatelessWidget {
             'Tu próximo paso está aquí.',
           ),
         ),
-        LayoutBuilder(
-          builder: (context, constraints) => Wrap(
-            spacing: 12,
-            runSpacing: 4,
-            children: [
-              for (final a in [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final a in [
                 (
                   Icons.calendar_month,
                   context.t('Events', 'Eventos'),
@@ -149,20 +148,22 @@ class HomePage extends StatelessWidget {
                   context.t('Find your people', 'Encuentra tu comunidad'),
                   () => select(3),
                 ),
-              ])
-                SizedBox(
-                  width: constraints.maxWidth < 360
-                      ? constraints.maxWidth
-                      : (constraints.maxWidth - 12) / 2,
-                  child: ActionTile(
-                    icon: a.$1,
-                    title: a.$2,
-                    subtitle: a.$3,
-                    onTap: a.$4,
-                  ),
+                (
+                  Icons.auto_awesome,
+                  context.t('Guidance', 'Orientación'),
+                  context.t('Find a passage for reflection', 'Encuentra un pasaje para reflexionar'),
+                  () => pushPage(context, const GuidancePage()),
                 ),
-            ],
-          ),
+              ]) ...[
+                ActionTile(
+                  icon: a.$1,
+                  title: a.$2,
+                  subtitle: a.$3,
+                  onTap: a.$4,
+                ),
+                const SizedBox(height: 8),
+              ],
+          ],
         ),
         Heading(
           context.t('Announcements', 'Anuncios'),

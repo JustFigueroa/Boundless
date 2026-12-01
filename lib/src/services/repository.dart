@@ -24,10 +24,49 @@ class DemoRepository implements ChurchRepository {
   @override
   bool get isDemo => true;
   @override
-  Future<ChurchContent> loadContent() async => ChurchContent.fromJson(
-    jsonDecode(await rootBundle.loadString('assets/content.json'))
-        as Map<String, dynamic>,
-  );
+  Future<ChurchContent> loadContent() async {
+    final data = jsonDecode(await rootBundle.loadString('assets/content.json'))
+        as Map<String, dynamic>;
+    final content = ChurchContent.fromJson(data);
+    final now = DateTime.now();
+    final events = content.events.map((event) {
+      if (event.id != 'demo-sunday' || event.endsAt.isAfter(now)) return event;
+      final nextSunday = _nextSunday(now);
+      final startsAt = DateTime(
+        nextSunday.year,
+        nextSunday.month,
+        nextSunday.day,
+        8,
+        30,
+      );
+      return ChurchEvent(
+        id: event.id,
+        title: event.title,
+        description: event.description,
+        location: event.location,
+        startsAt: startsAt,
+        endsAt: startsAt.add(const Duration(hours: 1, minutes: 15)),
+        registrationUrl: event.registrationUrl,
+      );
+    }).toList();
+    return ChurchContent(
+      announcements: content.announcements,
+      events: events,
+      sermons: content.sermons,
+      ministries: content.ministries,
+      address: content.address,
+      serviceTimes: content.serviceTimes,
+      links: content.links,
+      policy: content.policy,
+    );
+  }
+
+  DateTime _nextSunday(DateTime date) {
+    final daysUntilSunday = (DateTime.sunday - date.weekday) % 7;
+    final days = daysUntilSunday == 0 ? 7 : daysUntilSunday;
+    final next = DateTime(date.year, date.month, date.day).add(Duration(days: days));
+    return next;
+  }
   @override
   Future<Receipt> submit(
     String collection,

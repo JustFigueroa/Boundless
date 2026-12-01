@@ -10,12 +10,14 @@ import 'src/screens/shell.dart';
 import 'src/services/repository.dart';
 import 'src/services/settings.dart';
 import 'src/services/actions.dart';
+import 'src/services/guidance_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final preferences = await SharedPreferences.getInstance();
   final settings = Settings(preferences);
   const connected = bool.fromEnvironment('USE_FIREBASE');
+  const localLlm = bool.fromEnvironment('USE_LOCAL_LLM');
   try {
     ChurchRepository repository;
     if (connected) {
@@ -32,7 +34,15 @@ Future<void> main() async {
     } else {
       repository = DemoRepository(preferences);
     }
-    runApp(BoundlessConnectApp(repository: repository, settings: settings));
+    runApp(BoundlessConnectApp(
+      repository: repository,
+      settings: settings,
+      guidanceRepository: connected
+          ? FirebaseGuidanceRepository()
+          : localLlm
+              ? LocalLlmGuidanceRepository(endpoint: const String.fromEnvironment('LOCAL_LLM_URL', defaultValue: 'http://127.0.0.1:11434/api/generate'), model: const String.fromEnvironment('LOCAL_LLM_MODEL', defaultValue: 'qwen2.5:3b'))
+              : const DemoGuidanceRepository(),
+    ));
   } catch (_) {
     runApp(
       MaterialApp(
@@ -54,6 +64,7 @@ Future<void> main() async {
                       BoundlessConnectApp(
                         repository: DemoRepository(preferences),
                         settings: settings,
+                        guidanceRepository: const DemoGuidanceRepository(),
                       ),
                     ),
                     child: const Text('Open device demo / Abrir demostración'),
@@ -74,10 +85,12 @@ class BoundlessConnectApp extends StatelessWidget {
     required this.repository,
     required this.settings,
     this.actions,
+    this.guidanceRepository,
   });
   final ChurchRepository repository;
   final Settings settings;
   final ChurchActions? actions;
+  final GuidanceRepository? guidanceRepository;
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: settings,
@@ -85,6 +98,7 @@ class BoundlessConnectApp extends StatelessWidget {
       repository: repository,
       settings: settings,
       actions: actions ?? DeviceActions(),
+      guidanceRepository: guidanceRepository ?? const DemoGuidanceRepository(),
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Boundless Connect',

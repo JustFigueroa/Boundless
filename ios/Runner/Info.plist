@@ -6,6 +6,13 @@
 	<string>Add church events and reminders to your calendar when you choose.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Add church events to your calendar when you choose.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connect to the church’s local guidance model when local AI mode is enabled.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>UIBackgroundModes</key>
 	<array><string>remote-notification</string></array>
 	<key>CFBundleDevelopmentRegion</key>
